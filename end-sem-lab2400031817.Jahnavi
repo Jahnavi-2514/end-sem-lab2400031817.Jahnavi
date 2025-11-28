@@ -1,0 +1,33 @@
+import React, { useState } from "react";
+import EventModal from "./EventModal";
+
+function App() {
+  const [open, setOpen] = useState(false);
+
+  const sampleEvent = {
+    title: "Tech Fest 2025",
+    date: "10 Dec 2025",
+    time: "10:00 AM",
+    location: "Auditorium Hall",
+    description: "A grand event celebrating technology and innovation."
+  };
+
+  return (
+    <div className="p-10">
+      <button
+        onClick={() => setOpen(true)}
+        className="bg-green-600 text-white px-4 py-2 rounded-lg"
+      >
+        View Event Details
+      </button>
+
+      <EventModal
+        isOpen={open}
+        onClose={() => setOpen(false)}
+        event={sampleEvent}
+      />
+    </div>
+  );
+}
+
+export default App;
